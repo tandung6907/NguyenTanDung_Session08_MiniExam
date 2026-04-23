@@ -151,4 +151,15 @@ join orders o on o.book_id = b.book_id
 where o.order_id in (select order_id from orders);
 
 -- Correlated Subquery: Tìm những cuốn sách có mức giá cao nhất trong chính thể loại của chúng
-	
+SELECT
+    b.title                 AS 'Tên Sách',
+    b.author_name           AS 'Tác Giả',
+    b.price                 AS 'Giá Cao Nhất Trong Thể Loại',
+    c.category_name         AS 'Thể Loại'
+FROM books b
+JOIN categories c ON b.category_id = c.category_id
+WHERE b.price = (
+    SELECT MAX(b2.price)        -- tìm giá cao nhất...
+    FROM books b2
+    WHERE b2.category_id = b.category_id  -- ...trong CÙNG thể loại với dòng b ngoài
+);
